@@ -42,7 +42,7 @@ export const ConfigSchema = z.object({
 			 * see LogLevel enum for values
 			 * @default "verbose"
 			 */
-			level: z.enum(LogLevel).default(LogLevel.verbose),
+			level: z.enum(LogLevel).default(LogLevel.msg),
 
 			/**
 			 * Whether or not to include dates in log messages
