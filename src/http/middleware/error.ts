@@ -72,7 +72,7 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
 			break;
 		}
 		default:
-			Log.error(error);
+			Log.error(message);
 			hasLogged = true;
 			break;
 	}
