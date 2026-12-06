@@ -237,6 +237,7 @@ const processEmbeds = async (message: Message) => {
 		message: {
 			id: message.id,
 			embeds: embeds.map((x) => x.toPublic()),
+			channel_id: message.channel.mention,
 		},
 	});
 };
