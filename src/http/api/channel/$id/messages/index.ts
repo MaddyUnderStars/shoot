@@ -19,7 +19,7 @@ const MessageCreate = z
 				hash: z.string(),
 			}),
 		),
-		nonce: z.uuid(),
+		nonce: z.string(),
 	})
 	.partial()
 	.refine((obj) => obj.files?.length || obj.content?.length, "Message must not be empty")
@@ -51,7 +51,7 @@ router.post(
 			// check if this message was already received (via nonce)
 			const existing = req.body.nonce
 				? await Message.findOne({
-						where: { nonce: req.body.nonce },
+						where: { nonce: req.body.nonce, author: { id: req.user.id } },
 						relations: {
 							channel: true,
 							author: true,

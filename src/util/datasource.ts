@@ -37,6 +37,7 @@ import { AttachmentTargets1784116728040 } from "./migration/postgres/17841167280
 import { OauthClient } from "../entity/oauthClient.js";
 import { OauthToken } from "../entity/oauthToken.js";
 import { Oauth1788350631599 } from "./migration/postgres/1788350631599-oauth.js";
+import { Nonce1796380493618 } from "./migration/postgres/1796380493618-nonce.js";
 
 let datasource: DataSource;
 
@@ -120,6 +121,7 @@ export const getDatasource = () => {
 			AutojoinGuilds1783139862203,
 			AttachmentTargets1784116728040,
 			Oauth1788350631599,
+			Nonce1796380493618,
 		],
 	});
 

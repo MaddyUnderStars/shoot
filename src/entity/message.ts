@@ -2,6 +2,7 @@ import {
 	Column,
 	CreateDateColumn,
 	Entity,
+	Index,
 	JoinColumn,
 	JoinTable,
 	ManyToMany,
@@ -65,7 +66,8 @@ export class Message extends BaseModel {
 	/**
 	 * The client generated nonce of this messaged used to prevent duplicate message sending.
 	 */
-	@Column({ type: "uuid", nullable: true })
+	@Index()
+	@Column({ type: String, nullable: true })
 	nonce: string | null;
 
 	public toPublic() {
