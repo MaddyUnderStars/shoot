@@ -32,7 +32,15 @@ const NodeInfoResponse = z.object({
 		})
 		.optional(),
 	openRegistrations: z.boolean(),
-	metadata: z.looseObject({}).optional(),
+	metadata: z
+		.looseObject({
+			webPushPublicKey: z.string().nullable(),
+			shoot: z.object({
+				gateway: z.url(),
+				http: z.url(),
+			}),
+		})
+		.optional(),
 });
 
 const DiscoverResponse = z.object({
@@ -74,8 +82,11 @@ router.get(
 			response: NodeInfoResponse,
 		},
 		async (_req, res) => {
+			const gateway = new URL(config().federation.instance_url);
+			gateway.protocol = "wss";
+
 			res.json({
-				version: "2.0",
+				version: "2.1",
 				software: {
 					name: "shoot",
 					version: "1.0.0",
@@ -97,6 +108,10 @@ router.get(
 					webPushPublicKey: config().notifications.enabled
 						? config().notifications.publicKey
 						: null,
+					shoot: {
+						gateway: gateway.href,
+						http: config().federation.instance_url.href,
+					},
 				},
 			});
 		},
