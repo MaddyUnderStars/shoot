@@ -77,6 +77,9 @@ export const test = baseTest.extend<{
 				registration: {
 					enabled: true,
 				},
+				log: {
+					level: "verbose",
+				},
 			});
 
 			const handler: ProxyHandler<ConfigSchema> = {

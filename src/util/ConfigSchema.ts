@@ -40,7 +40,7 @@ export const ConfigSchema = z.object({
 			/**
 			 * Maximum level of logs to print
 			 * see LogLevel enum for values
-			 * @default "verbose"
+			 * @default "msg"
 			 */
 			level: z.enum(LogLevel).default(LogLevel.msg),
 
