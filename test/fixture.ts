@@ -8,6 +8,7 @@ import { ConfigSchema } from "../src/util/ConfigSchema.js";
 import { KEY_OPTIONS } from "../src/util/rsa.js";
 import { createTestDatabase } from "./testUtils/database.js";
 import { getTestNetwork } from "./testUtils/network.js";
+import { LogLevel } from "../src/util/log.js";
 
 const generateKeyPair = promisify(crypto.generateKeyPair);
 
@@ -78,7 +79,7 @@ export const test = baseTest.extend<{
 					enabled: true,
 				},
 				log: {
-					level: "verbose",
+					level: LogLevel.verbose,
 				},
 			});
 
